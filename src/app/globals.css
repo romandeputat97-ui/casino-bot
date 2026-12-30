@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #090b10;
+  --bg-card: #121622;
+  --bg-elevated: #1a2030;
+  --tg-blue: #2aabee;
+  --tg-gold: #ffb800;
+  --nft-violet: #8b5cf6;
+  --win-emerald: #10b981;
+  --loss-ruby: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #06080e;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(42, 171, 238, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 88% 5%, rgba(139, 92, 246, 0.18), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 50% 105%, rgba(255, 184, 0, 0.1), transparent 55%);
+  background-attachment: fixed;
+  color: #f8fafc;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 30, 48, 0.85) 0%,
+    rgba(12, 15, 25, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(1.5deg); }
+}
+
+@keyframes pulseGlowGold {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 184, 0, 0.25); }
+  50% { box-shadow: 0 0 36px rgba(255, 184, 0, 0.55); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@keyframes holoBorderSpin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-glow-gold {
+  animation: pulseGlowGold 2.4s ease-in-out infinite;
+}
+
+.shimmer-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  animation: shimmerSweep 3.6s infinite;
+  pointer-events: none;
+}
+
+.holo-card-frame {
+  background: linear-gradient(
+    135deg,
+    rgba(42, 171, 238, 0.22),
+    rgba(139, 92, 246, 0.22),
+    rgba(255, 184, 0, 0.22),
+    rgba(16, 185, 129, 0.22)
+  );
+  background-size: 250% 250%;
+  animation: holoBorderSpin 6s ease infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090b10;
+}
+::-webkit-scrollbar-thumb {
+  background: #272d40;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4461;
+}
